@@ -1,0 +1,24 @@
+# Verkada and Workplace
+
+Verkada sells a cloud-managed physical security platform spanning cameras, access control, intercoms, alarms, and related products. Command is the platform where Workplace tools such as Guest, Mailroom, and Incident Response are managed. Guest covers visitor check-in and configurable guest types, including forms, document signing, and host notifications. Incident Response helps staff track people and supports school reunification. [Guest documentation](https://help.verkada.com/guest) · [Incident Response documentation](https://help.verkada.com/incident-response/getting-started/get-started-with-incident-response)
+
+## What the public sources say about the stack
+
+| Evidence | How to use it |
+| --- | --- |
+| A Workplace backend posting calls for Python or Go and relational database expertise. PostgreSQL and Kubernetes experience are listed as pluses. [Workplace posting](https://job-boards.greenhouse.io/verkada/jobs/5120808007) | Strong signal to study Go service design and SQL. The posting gives hiring criteria and leaves individual service choices open. |
+| A Verkada engineer describes shipping the Unified Timeline across teams with React and TypeScript up front and Python and Go on the backend. [Engineering interview](https://www.verkada.com/blog/building-for-real-world-impact-meet-ruiyi-wang-verkada-software-engineer/) | Company-level corroboration for the language choices in the meeting notes. |
+| Verkada's Connectivity posting mentions Terraform and Kubernetes. Its GovCloud write-up describes a custom AWS GovCloud deployment and an OpenTofu-based infrastructure workflow. [Connectivity posting](https://job-boards.greenhouse.io/verkada/jobs/5296748007) · [GovCloud engineering write-up](https://www.verkada.com/ca/blog/behind-the-scenes-of-building-a-government-grade-product/) | Study infrastructure concepts that transfer across teams. The GovCloud write-up describes a specific deployment. |
+
+## Dec. 22 conversation
+
+- **Stack.** Grace highlighted React, TypeScript, CSS, GitHub-triggered CI, Playwright, Python served on AWS, WebSockets, Terraform, and Kubernetes. The notes record one Go server at the time and say the team uses Go for performance-heavy work. She described an internal infrastructure workflow, gave a quick iOS and Android refresher as prep, and mentioned C++ firmware. “Builtbody” and “bezo” sound like BuildBuddy and Bazel. Treat that reading as tentative. The AWS compute product and Terraform workflow details are open questions.
+- **Product direction.** The May project was still open. Scaling Guest for schools and hospitals and possible emergency management work were discussed. Incident Response already exists publicly, so the discussion may refer to a new capability or expansion. Verkada has also publicly announced signed PDF fields and healthcare workflow updates with questionnaires and translation. [School Guest](https://www.verkada.com/workplace/guest-for-schools/) · [May 2026 product updates](https://www.verkada.com/updates/may-2026-product-updates/) · [Incident Response](https://help.verkada.com/incident-response/getting-started/get-started-with-incident-response)
+- **Intern project pattern.** Grace described a self-contained feature with an end-to-end demo. Examples involved turning a natural-language request into an editable configuration, adding questionnaires or documents through tools, and processing PDFs for translation or signable fields. The conversation identified Gemini as the model used for those examples.
+- **Healthcare.** The discussion emphasized a restricted data path, hospital integration, staff-mediated review, and self-service checks that avoid disclosing patient details. The public healthcare portal describes a staff-side role and patient-specific visitor lists. [Healthcare portal](https://help.verkada.com/guest/healthcare/use-the-guest-healthcare-portal)
+
+## Learn the domain by tracing one visit
+
+A **guest type** is a configured check-in experience, such as a contractor visit. A **site** is the setting for that configuration and its authorized staff. A **workflow** combines steps such as asking a question or collecting a signature with policy decisions and review. A **checkpoint** is a place in the visit where the system or staff verify something, such as whether an already signed-in visitor can proceed to a department. [Guest types](https://help.verkada.com/guest/configuration/configure-guest-types) · [Healthcare visitor verification](https://help.verkada.com/guest/healthcare/healthcare-visitor-verification)
+
+Draw a fictional check-in from kiosk to staff review to a final visitor message. Mark which service owns the decision, which role can see each field, and where the visitor can recover from a dropped connection. Then follow the [workflow guide](workflows/README.md) and the [Go capstone](../backend/go/capstone.md).
